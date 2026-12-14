@@ -1,0 +1,1883 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="graffiti" data-irlen="none" data-dyslexia="false" data-role="all">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arm-McL Academy | UK Workplace Safety, Due Diligence &amp; Citizen Rights</title>
+  <style>
+    /* ==========================================================================
+       DESIGN SYSTEMS & CSS TOKENS (Arm-McL Academy v3.0.0 Compatible)
+       ========================================================================== */
+    :root {
+      --font-scale: 1;
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --letter-spacing: 0.01em;
+      --word-spacing: 0.02em;
+      --line-height: 1.6;
+
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+
+      /* Default Theme: Graffiti Neon */
+      --bg-page: #0b0f19;
+      --bg-surface: #131a2b;
+      --bg-card: #192238;
+      --bg-elevated: #222e4a;
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent-primary: #38bdf8;
+      --accent-primary-ink: #04131d;
+      --accent-secondary: #f472b6;
+      --accent-success: #34d399;
+      --accent-warning: #fbbf24;
+      --accent-danger: #fb7185;
+      --border-subtle: rgba(148, 163, 184, 0.24);
+      --focus-ring: #facc15;
+      --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.35);
+      --irlen-tint: transparent;
+    }
+
+    /* Theme: Ocean Calm */
+    html[data-theme="ocean"] {
+      --bg-page: #071921;
+      --bg-surface: #0d2633;
+      --bg-card: #123344;
+      --bg-elevated: #184359;
+      --text-primary: #f0f9ff;
+      --text-secondary: #bae6fd;
+      --text-muted: #7dd3fc;
+      --accent-primary: #2dd4bf;
+      --accent-primary-ink: #042f2e;
+      --accent-secondary: #60a5fa;
+      --accent-success: #4ade80;
+      --accent-warning: #facc15;
+      --accent-danger: #fda4af;
+      --border-subtle: rgba(125, 211, 252, 0.26);
+      --focus-ring: #fde047;
+    }
+
+    /* Theme: Sunset Coral */
+    html[data-theme="sunset"] {
+      --bg-page: #181116;
+      --bg-surface: #241921;
+      --bg-card: #2f212b;
+      --bg-elevated: #3d2b38;
+      --text-primary: #fff7ed;
+      --text-secondary: #fed7aa;
+      --text-muted: #fdba74;
+      --accent-primary: #fb7185;
+      --accent-primary-ink: #27060c;
+      --accent-secondary: #fbbf24;
+      --accent-success: #4ade80;
+      --accent-warning: #fde047;
+      --accent-danger: #fca5a5;
+      --border-subtle: rgba(253, 186, 116, 0.26);
+      --focus-ring: #fde047;
+    }
+
+    /* Theme: High-Contrast Solar (#000000 / #FACC15 WCAG AAA) */
+    html[data-theme="solar"] {
+      --bg-page: #000000;
+      --bg-surface: #0a0a0a;
+      --bg-card: #121212;
+      --bg-elevated: #1c1c1c;
+      --text-primary: #facc15;
+      --text-secondary: #fef08a;
+      --text-muted: #fde047;
+      --accent-primary: #facc15;
+      --accent-primary-ink: #000000;
+      --accent-secondary: #ffffff;
+      --accent-success: #4ade80;
+      --accent-warning: #facc15;
+      --accent-danger: #ff6b6b;
+      --border-subtle: #facc15;
+      --focus-ring: #ffffff;
+      --shadow-card: none;
+    }
+
+    /* Irlen Reading Overlays (Non-blocking pointer-events: none) */
+    html[data-irlen="peach"] { --irlen-tint: rgba(255, 183, 128, 0.14); }
+    html[data-irlen="aqua"]  { --irlen-tint: rgba(103, 232, 249, 0.13); }
+    html[data-irlen="rose"]  { --irlen-tint: rgba(244, 114, 182, 0.13); }
+    html[data-irlen="mint"]  { --irlen-tint: rgba(110, 231, 183, 0.13); }
+
+    /* Dyslexia Spacing Mode */
+    html[data-dyslexia="true"] {
+      --letter-spacing: 0.06em;
+      --word-spacing: 0.16em;
+      --line-height: 1.85;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: calc(16px * var(--font-scale));
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      letter-spacing: var(--letter-spacing);
+      word-spacing: var(--word-spacing);
+      line-height: var(--line-height);
+      min-height: 100vh;
+    }
+
+    /* Irlen full-viewport non-blocking tint layer */
+    .irlen-overlay {
+      position: fixed;
+      inset: 0;
+      background: var(--irlen-tint);
+      pointer-events: none;
+      z-index: 9998;
+      transition: background 0.2s ease;
+    }
+
+    /* Accessible Focus Ring */
+    :focus-visible {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 3px;
+    }
+
+    /* Skip Link */
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 12px;
+      background: var(--accent-primary);
+      color: var(--accent-primary-ink);
+      font-weight: 700;
+      padding: 12px 18px;
+      border-radius: var(--radius-sm);
+      z-index: 10000;
+      text-decoration: none;
+    }
+    .skip-link:focus {
+      left: 12px;
+    }
+
+    /* Layout Container */
+    .app-shell {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 16px 18px 64px;
+    }
+
+    /* Top Bar & Accessibility Controls */
+    .top-header {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .brand-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .brand-title-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      color: #050811;
+      font-weight: 900;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+
+    .brand-title-group h1 {
+      margin: 0;
+      font-size: 1.45rem;
+      line-height: 1.25;
+    }
+
+    .brand-subtitle {
+      margin: 2px 0 0;
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    /* Buttons (Minimum 48px x 48px WCAG Touch Target) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      min-width: 48px;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--bg-elevated);
+      border-color: var(--accent-primary);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--accent-primary);
+      color: var(--accent-primary-ink);
+      border-color: var(--accent-primary);
+      font-weight: 700;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+      background: var(--accent-primary);
+    }
+
+    .btn-success {
+      background: var(--accent-success);
+      color: #031c12;
+      border-color: var(--accent-success);
+      font-weight: 700;
+    }
+
+    .btn[aria-pressed="true"] {
+      background: var(--accent-primary);
+      color: var(--accent-primary-ink);
+      border-color: var(--accent-primary);
+    }
+
+    /* Accessibility & Learner Toolbar */
+    .a11y-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .control-group label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+    }
+
+    select.control-select {
+      min-height: 48px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Live ARIA Status Banner (Replaces window.alert) */
+    .status-toast {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--bg-elevated);
+      border-left: 5px solid var(--accent-primary);
+      border-top: 1px solid var(--border-subtle);
+      border-right: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      font-weight: 600;
+    }
+
+    .status-toast[hidden] {
+      display: none;
+    }
+
+    /* Progress Overview Strip */
+    .progress-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .stat-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .stat-label {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .stat-value {
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin: 4px 0 8px;
+      color: var(--accent-primary);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--bg-elevated);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-primary), var(--accent-success));
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    /* Module Navigation Tabs */
+    .module-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .tab-btn {
+      flex: 1 1 210px;
+      min-height: 54px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--accent-primary);
+      background: var(--bg-card);
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--bg-card);
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.25);
+    }
+
+    .tab-pill {
+      font-size: 0.78rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .tab-btn[aria-selected="true"] .tab-pill {
+      background: var(--accent-primary);
+      color: var(--accent-primary-ink);
+    }
+
+    /* Panels */
+    .module-panel {
+      display: none;
+    }
+    .module-panel.active {
+      display: block;
+    }
+
+    /* Cards & Grids */
+    .hero-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .hero-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .hero-card h2 {
+      margin: 0;
+      font-size: 1.45rem;
+    }
+
+    .law-tag {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: var(--bg-elevated);
+      color: var(--accent-primary);
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 8px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .info-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+
+    .info-card h3 {
+      margin-top: 0;
+      margin-bottom: 10px;
+      font-size: 1.12rem;
+      color: var(--accent-primary);
+    }
+
+    .info-card ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .info-card li {
+      margin-bottom: 8px;
+    }
+
+    /* Role-Specific Callouts (Tia vs Samantha) */
+    .role-callout {
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+    }
+
+    .role-callout.role-tia {
+      border-left: 5px solid var(--accent-secondary);
+    }
+
+    .role-callout.role-samantha {
+      border-left: 5px solid var(--accent-success);
+    }
+
+    .role-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 9px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+
+    .role-tia .role-badge {
+      background: rgba(244, 114, 182, 0.2);
+      color: var(--accent-secondary);
+    }
+
+    .role-samantha .role-badge {
+      background: rgba(52, 211, 153, 0.2);
+      color: var(--accent-success);
+    }
+
+    /* Role Filter Visibility */
+    html[data-role="tia"] .role-samantha {
+      display: none;
+    }
+    html[data-role="samantha"] .role-tia {
+      display: none;
+    }
+
+    /* Interactive Checklist */
+    .checklist-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+
+    .checklist-box h3 {
+      margin-top: 0;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      min-height: 48px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+
+    .check-item:hover {
+      border-color: var(--accent-primary);
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 24px;
+      height: 24px;
+      margin-top: 2px;
+      accent-color: var(--accent-primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    /* Interactive Scenario Decision Box */
+    .scenario-box {
+      background: var(--bg-surface);
+      border: 2px solid var(--accent-secondary);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .scenario-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .scenario-btn {
+      justify-content: flex-start;
+      text-align: left;
+      width: 100%;
+      padding: 12px 16px;
+    }
+
+    .feedback-panel {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-elevated);
+      border-left: 4px solid var(--accent-success);
+    }
+
+    .feedback-panel.warn {
+      border-left-color: var(--accent-warning);
+    }
+
+    /* Quiz Box */
+    .quiz-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+
+    .quiz-q {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .quiz-q legend {
+      font-weight: 700;
+      font-size: 1.02rem;
+      margin-bottom: 10px;
+      padding: 0 4px;
+    }
+
+    .quiz-option {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 48px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+
+    .quiz-option:hover {
+      border-color: var(--accent-primary);
+    }
+
+    .quiz-option input[type="radio"] {
+      width: 22px;
+      height: 22px;
+      accent-color: var(--accent-primary);
+      flex-shrink: 0;
+    }
+
+    .quiz-explanation {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-elevated);
+      font-size: 0.93rem;
+    }
+
+    /* Fresh Ideas 5-Lens Cards */
+    .lens-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .lens-tag {
+      display: inline-block;
+      font-weight: 800;
+      font-size: 0.85rem;
+      color: var(--accent-primary);
+      margin-bottom: 6px;
+    }
+
+    /* Reference Table */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 12px;
+    }
+
+    table.ref-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.94rem;
+    }
+
+    table.ref-table th,
+    table.ref-table td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    table.ref-table th {
+      background: var(--bg-elevated);
+      font-weight: 700;
+    }
+
+    footer.app-footer {
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="irlen-overlay" aria-hidden="true"></div>
+  <a href="#main-content" class="skip-link">Skip to learning modules</a>
+
+  <div class="app-shell">
+    <!-- HEADER & ACCESSIBILITY CONTROLS -->
+    <header class="top-header">
+      <div class="brand-row">
+        <div class="brand-title-group">
+          <div class="brand-badge" aria-hidden="true">AM</div>
+          <div>
+            <h1>Arm-McL Academy: Work, Due Diligence &amp; UK Rights</h1>
+            <p class="brand-subtitle">Tailored UK Interactive Course for Tia &amp; Samantha &bull; Offline &amp; GitHub Pages Ready</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="btn" id="tts-btn" hidden aria-label="Read current module aloud">
+            <span aria-hidden="true">&#128266;</span> <span id="tts-label">Read Aloud</span>
+          </button>
+          <button type="button" class="btn btn-primary" id="copy-academy-btn">
+            <span aria-hidden="true">&#128203;</span> Copy Progress for Academy App
+          </button>
+          <button type="button" class="btn" id="export-json-btn">
+            <span aria-hidden="true">&#128190;</span> Export JSON
+          </button>
+        </div>
+      </div>
+
+      <div class="a11y-bar" role="region" aria-label="Display and learner preferences">
+        <div class="control-group">
+          <label for="role-select">Learner Lens</label>
+          <select id="role-select" class="control-select">
+            <option value="all">Both Views (Tia &amp; Samantha)</option>
+            <option value="tia">Tia (17 &bull; Worker &amp; Youth Rights)</option>
+            <option value="samantha">Samantha (Business &amp; Due Diligence)</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="theme-select">Colour Theme</label>
+          <select id="theme-select" class="control-select">
+            <option value="graffiti">Graffiti Neon (Default)</option>
+            <option value="ocean">Ocean Calm</option>
+            <option value="sunset">Sunset Coral</option>
+            <option value="solar">High-Contrast Solar (Black/Yellow)</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="irlen-select">Irlen Reading Tint</label>
+          <select id="irlen-select" class="control-select">
+            <option value="none">None</option>
+            <option value="peach">Soft Peach</option>
+            <option value="aqua">Cool Aqua</option>
+            <option value="rose">Gentle Rose</option>
+            <option value="mint">Calm Mint</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="scale-select">Text Size</label>
+          <select id="scale-select" class="control-select">
+            <option value="1">Standard (100%)</option>
+            <option value="1.15">Large (115%)</option>
+            <option value="1.3">Extra Large (130%)</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="dyslexia-btn">Reading Spacing</label>
+          <button type="button" id="dyslexia-btn" class="btn" aria-pressed="false">
+            Dyslexia Spacing: Off
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- NON-BLOCKING LIVE TOAST BANNER -->
+    <div id="status-toast" class="status-toast" role="status" aria-live="polite" hidden>
+      <span id="status-text"></span>
+      <button type="button" class="btn" id="dismiss-toast-btn" aria-label="Dismiss notification">OK</button>
+    </div>
+
+    <!-- PROGRESS STRIP -->
+    <section class="progress-strip" aria-label="Course progress summary">
+      <div class="stat-card">
+        <div class="stat-label">Action Checklists Completed</div>
+        <div class="stat-value" id="stat-checks">0 / 12</div>
+        <div class="progress-track"><div class="progress-fill" id="bar-checks"></div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Quiz Questions Mastered</div>
+        <div class="stat-value" id="stat-quiz">0 / 12</div>
+        <div class="progress-track"><div class="progress-fill" id="bar-quiz"></div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Real-Life Scenarios Solved</div>
+        <div class="stat-value" id="stat-scenarios">0 / 3</div>
+        <div class="progress-track"><div class="progress-fill" id="bar-scenarios"></div></div>
+      </div>
+    </section>
+
+    <!-- MODULE NAVIGATION -->
+    <nav class="module-nav" role="tablist" aria-label="Course modules">
+      <button type="button" role="tab" class="tab-btn" id="tab-m1" aria-selected="true" aria-controls="panel-m1" data-target="panel-m1">
+        <span>1. Workplace Health &amp; Safety</span>
+        <span class="tab-pill" id="pill-m1">0/4 Quiz</span>
+      </button>
+      <button type="button" role="tab" class="tab-btn" id="tab-m2" aria-selected="false" aria-controls="panel-m2" data-target="panel-m2">
+        <span>2. Due Diligence Practices</span>
+        <span class="tab-pill" id="pill-m2">0/4 Quiz</span>
+      </button>
+      <button type="button" role="tab" class="tab-btn" id="tab-m3" aria-selected="false" aria-controls="panel-m3" data-target="panel-m3">
+        <span>3. Human &amp; Citizen Rights</span>
+        <span class="tab-pill" id="pill-m3">0/4 Quiz</span>
+      </button>
+      <button type="button" role="tab" class="tab-btn" id="tab-m4" aria-selected="false" aria-controls="panel-m4" data-target="panel-m4">
+        <span>5 Fresh Angles &amp; UK Help</span>
+        <span class="tab-pill">Quick Guide</span>
+      </button>
+    </nav>
+
+    <main id="main-content">
+      <!-- ====================================================================
+           MODULE 1: WORKPLACE HEALTH & SAFETY (UK)
+           ==================================================================== -->
+      <section id="panel-m1" class="module-panel active" role="tabpanel" aria-labelledby="tab-m1">
+        <article class="hero-card">
+          <div class="hero-header">
+            <div>
+              <span class="law-tag">UK Law: Health and Safety at Work etc. Act 1974 (HASAWA)</span>
+              <h2>Module 1: Workplace Health &amp; Safety</h2>
+            </div>
+          </div>
+          <p>
+            Health and safety in the UK is built on one clear principle: <strong>everyone goes home in the same health they arrived in</strong>. Under the <strong>Health and Safety at Work etc. Act 1974</strong>, safety is a shared legal duty between the business owner and every team member—not optional paperwork.
+          </p>
+        </article>
+
+        <div class="role-callout role-tia">
+          <span class="role-badge">Tia's Focus (17 &bull; Entering Work)</span>
+          <p>
+            <strong>Under-18s get extra legal protection:</strong> Before you start any job, your employer must complete a <strong>Young Person's Risk Assessment</strong> considering your age, lack of experience, and physical strength. You must never be told to operate dangerous slicing/cutting machines, handle toxic chemicals, or work in extreme heat/cold without proper training and close supervision.
+          </p>
+        </div>
+
+        <div class="role-callout role-samantha">
+          <span class="role-badge">Samantha's Focus (Small Business &amp; Food Stall Owner)</span>
+          <p>
+            <strong>Your legal foundation as an operator:</strong> Even if you start solo or with one helper, you have a legal duty to protect yourself, staff, and customers. Once you employ <strong>5 or more people</strong>, the law requires your Health &amp; Safety Policy and Risk Assessments to be written down—but writing them down from Day 1 protects your business and insurance immediately.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="info-card">
+            <h3>What the Employer / Owner Must Do</h3>
+            <ul>
+              <li>Provide safe equipment, clean walkways, and properly maintained tools.</li>
+              <li>Give clear safety induction and hands-on training <strong>before</strong> you use any machine or chemical.</li>
+              <li>Supply <strong>Personal Protective Equipment (PPE)</strong> (gloves, aprons, safety shoes, goggles) <strong>free of charge</strong>—never deducted from wages.</li>
+              <li>Carry out Risk Assessments and display the official HSE <em>Health and Safety Law</em> poster (or give you the leaflet).</li>
+            </ul>
+          </div>
+
+          <div class="info-card">
+            <h3>What Every Worker Must Do</h3>
+            <ul>
+              <li>Take reasonable care of your own safety and anyone affected by your actions.</li>
+              <li>Follow the safety training you were given—never take shortcuts with machine guards or hot oil.</li>
+              <li>Report broken equipment, wet floors, or near-misses immediately so they can be fixed before someone gets hurt.</li>
+              <li><strong>COSHH Rule (Chemicals):</strong> Never mix cleaning products (mixing bleach with acid or ammonia creates deadly chlorine gas) and always read the label first.</li>
+            </ul>
+          </div>
+
+          <div class="info-card">
+            <h3>The 5 Steps to a Risk Assessment</h3>
+            <ul>
+              <li><strong>Step 1:</strong> Spot the hazards (slippery floor, hot fryer, heavy boxes, trailing cables).</li>
+              <li><strong>Step 2:</strong> Decide who might be harmed and how (staff, young workers, customers, delivery drivers).</li>
+              <li><strong>Step 3:</strong> Weigh up the risk and put sensible controls in place (non-slip mats, heat gloves, trolley for heavy loads).</li>
+              <li><strong>Step 4:</strong> Record your findings clearly so everyone knows the rules.</li>
+              <li><strong>Step 5:</strong> Review and update whenever equipment, recipes, or venues change.</li>
+            </ul>
+          </div>
+
+          <div class="info-card">
+            <h3>RIDDOR &amp; Your Right to Refuse Unsafe Work</h3>
+            <ul>
+              <li><strong>RIDDOR (Reporting of Injuries, Diseases and Dangerous Occurrences Regulations):</strong> Serious workplace accidents, fractures, burns, dangerous gas/electrical incidents, and injuries keeping a worker off work for <strong>more than 7 days</strong> must be reported to the HSE.</li>
+              <li><strong>Section 44 (Employment Rights Act 1996):</strong> If you reasonably believe you are in <strong>serious and imminent danger</strong> (e.g. exposed live wires or a broken guard on a hot machine), you have the legal right to step away and refuse the unsafe task without being punished or sacked.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Scenario 1 -->
+        <div class="scenario-box" id="scenario-m1">
+          <h3>Real-Life Decision Check: What Would You Do?</h3>
+          <p>
+            <strong>Scenario:</strong> It is Tia's second weekend shift at a busy cafe. A supervisor says: <em>"We're slammed—jump on the commercial meat slicer and wash the floor with this unlabelled white bottle from under the sink."</em> Tia has never been trained on the slicer, and the bottle has no hazard label.
+          </p>
+          <div class="scenario-options">
+            <button type="button" class="btn scenario-btn" data-sc="m1" data-choice="a">
+              A) Do both quickly so you look like a hard worker and don't upset the supervisor.
+            </button>
+            <button type="button" class="btn scenario-btn" data-sc="m1" data-choice="b">
+              B) Politely refuse to use the slicer without training and ask for the labelled chemical + safety data sheet first.
+            </button>
+            <button type="button" class="btn scenario-btn" data-sc="m1" data-choice="c">
+              C) Smell the unlabelled bottle to guess what chemical is inside before mopping.
+            </button>
+          </div>
+          <div class="feedback-panel" id="fb-m1" hidden></div>
+        </div>
+
+        <!-- Checklist 1 -->
+        <div class="checklist-box">
+          <h3>60-Second Action Checklist: Health &amp; Safety</h3>
+          <label class="check-item">
+            <input type="checkbox" data-check="m1_c1" />
+            <span>I know where the first-aid kit, fire exits, and accident book are located at work or on my stall.</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-check="m1_c2" />
+            <span>I can explain why PPE (gloves, aprons, safety footwear) must be supplied free by the employer.</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-check="m1_c3" />
+            <span>I know how to follow the 5 steps of a UK Risk Assessment before starting a new task or event.</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-check="m1_c4" />
+            <span>I understand my legal protection under Section 44 to step back from serious, imminent danger.</span>
+          </label>
+        </div>
+
+        <!-- Quiz 1 -->
+        <div class="quiz-box" id="quiz-m1">
+          <h3>Module 1 Knowledge Check (4 Questions)</h3>
+          <div id="quiz-questions-m1"></div>
+          <button type="button" class="btn btn-primary" data-grade="m1">Check Module 1 Answers</button>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           MODULE 2: DUE DILIGENCE PRACTICES (UK BUSINESS & WORKPLACE)
+           ==================================================================== -->
+      <section id="panel-m2" class="module-panel" role="tabpanel" aria-labelledby="tab-m2">
+        <article class="hero-card">
+          <div class="hero-header">
+            <div>
+              <span class="law-tag">UK Law: Food Safety Act 1990 (s.21) &bull; UK GDPR &bull; Health &amp; Safety</span>
+              <h2>Module 2: Due Diligence Practices</h2>
+            </div>
+          </div>
+          <p>
+            In UK law, <strong>Due Diligence</strong> means taking <strong>all reasonable precautions</strong> and exercising <strong>all due care</strong> to prevent harm, food poisoning, or legal breaches—and keeping clear records to prove it. In an inspection or court, the golden rule is: <strong>"If it isn't written down, you can't prove it happened."</strong>
+          </p>
+        </article>
+
+        <div class="role-callout role-samantha">
+          <span class="role-badge">Samantha's Focus (Restaurant &amp; Street Food Launchpad)</span>
+          <p>
+            <strong>Your #1 Legal Shield:</strong> Under <strong>Section 21 of the Food Safety Act 1990</strong>, proving "due diligence" is the main legal defence if an issue ever arises despite your best efforts. Daily fridge/cooking temperature logs, supplier receipts, and a written allergen matrix are what earn you a <strong>5-Star Food Hygiene Rating</strong> and protect your business reputation.
+          </p>
+        </div>
+
+        <div class="role-callout role-tia">
+          <span class="role-badge">Tia's Focus (Workplace Accountability)</span>
+          <p>
+            <strong>Why your signature on logs matters:</strong> When you fill in a temperature sheet, cleaning rota, or allergen check at work, never tick boxes without actually checking. Falsifying a log ("pencil whipping") destroys the business's due diligence defence and puts customers in real danger.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="info-card">
+            <h3>Food &amp; Temperature Due Diligence (SFBB / HACCP)</h3>
+            <ul>
+              <li><strong>Chilling:</strong> Keep fridges at <strong>5&deg;C or below</strong> (ideal: 1&deg;C–4&deg;C) and freezers at <strong>-18&deg;C or below</strong>. Log opening and closing temperatures daily.</li>
+              <li><strong>Cooking:</strong> Cook hot food until the centre reaches at least <strong>75&deg;C for 30 seconds</strong> (or equivalent time/temp) and verify with a calibrated, sanitised probe thermometer.</li>
+              <li><strong>Hot Holding:</strong> Keep hot food at <strong>63&deg;C or above</strong>.</li>
+              <li><strong>Cross-Contamination:</strong> Separate raw and ready-to-eat foods, colour-coded chopping boards, and strict 20-second handwashing.</li>
+            </ul>
+          </div>
+
+          <div class="info-card">
+            <h3>Allergen Control &amp; Natasha's Law</h3>
+            <ul>
+              <li><strong>The 14 UK Allergens:</strong> Celery, cereals containing gluten, crustaceans, eggs, fish, lupin, milk, molluscs, mustard, nuts, peanuts, sesame, soya, and sulphur dioxide/sulphites.</li>
+              <li><strong>Allergen Matrix:</strong> Keep an up-to-date chart listing every dish and which of the 14 allergens it contains. Never guess when a customer asks!</li>
+              <li><strong>Natasha's Law (PPDS):</strong> Any food packed on-site before a customer selects it (Prepacked for Direct Sale) must show the product name and a <strong>full ingredients list with the 14 allergens emphasised</strong> (e.g. in <strong>bold</strong>).</li>
+            </ul>
+          </div>
+
+          <div class="info-card">
+            <h3>Supplier Traceability ("One Step Back, One Step Forward")</h3>
+            <ul>
+              <li>Buy ingredients only from reputable, traceable suppliers—never unlabelled cash-only sources with no receipts.</li>
+              <li>Keep all supplier invoices and delivery notes (showing supplier name, address, product description, batch/date) so any recalled batch can be traced within hours.</li>
+              <li>Check delivery temperatures and packaging condition before accepting goods.</li>
+            </ul>
+          </div>
+
+          <div class="info-card">
+            <h3>Operational, Staff &amp; Record Due Diligence</h3>
+            <ul>
+              <li><strong>Signed Training Records:</strong> Record the date every team member completed induction, allergen training, and equipment sign-off.</li>
+              <li><strong>Equipment &amp; Gas/Electric Safety:</strong> Keep annual Gas Safe certificates (crucial for street food stalls!), PAT testing logs, and fire extinguisher service tags.</li>
+              <li><strong>Data &amp; Financial Records:</strong> Protect customer/staff details under <strong>UK GDPR</strong> (locked storage, strong passwords) and keep business receipts/invoices for at least <strong>6 years</strong> for HMRC.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Scenario 2 -->
+        <div class="scenario-box" id="scenario-m2">
+          <h3>Real-Life Decision Check: What Would You Do?</h3>
+          <p>
+            <strong>Scenario:</strong> Samantha is running a busy street food stall. A regular ingredient supplier delivers a batch of sauces, and Samantha notices the supplier switched to a new recipe bottle—but she hasn't checked the new label against her allergen board yet. A customer with a sesame allergy asks if the house wrap is safe.
+          </p>
+          <div class="scenario-options">
+            <button type="button" class="btn scenario-btn" data-sc="m2" data-choice="a">
+              A) Say "It was sesame-free last week, so you'll be fine" to keep the queue moving.
+            </button>
+            <button type="button" class="btn scenario-btn" data-sc="m2" data-choice="b">
+              B) Stop, read the actual ingredient label on the new bottle in front of the customer, and update the allergen matrix immediately.
+            </button>
+            <button type="button" class="btn scenario-btn" data-sc="m2" data-choice="c">
+              C) Scrape off the sauce and serve the wrap dry using the same tongs.
+            </button>
+          </div>
+          <div class="feedback-panel" id="fb-m2" hidden></div>
+        </div>
+
+        <!-- Checklist 2 -->
+        <div class="checklist-box">
+          <h3>60-Second Action Checklist: Due Diligence</h3>
+          <label class="check-item">
+            <input type="checkbox" data-check="m2_c1" />
+            <span>I know the key UK safe food temperatures: Fridge &le;5&deg;C, Freezer &le;-18&deg;C, Cooking &ge;75&deg;C, Hot Hold &ge;63&deg;C.</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-check="m2_c2" />
+            <span>I understand why every ingredient delivery needs a saved invoice/receipt for traceability.</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-check="m2_c3" />
+            <span>I know that prepacked on-site food (PPDS) requires a full ingredient label with the 14 allergens emphasised.</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-check="m2_c4" />
+            <span>I will never tick off a safety or temperature log without genuinely verifying the reading first.</span>
+          </label>
+        </div>
+
+        <!-- Quiz 2 -->
+        <div class="quiz-box" id="quiz-m2">
+          <h3>Module 2 Knowledge Check (4 Questions)</h3>
+          <div id="quiz-questions-m2"></div>
+          <button type="button" class="btn btn-primary" data-grade="m2">Check Module 2 Answers</button>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           MODULE 3: HUMAN RIGHTS & BRITISH CITIZEN / WORKER RIGHTS
+           ==================================================================== -->
+      <section id="panel-m3" class="module-panel" role="tabpanel" aria-labelledby="tab-m3">
+        <article class="hero-card">
+          <div class="hero-header">
+            <div>
+              <span class="law-tag">UK Law: Human Rights Act 1998 &bull; Equality Act 2010 &bull; Employment Rights Act 1996</span>
+              <h2>Module 3: Your Human Rights &amp; British Citizen Rights</h2>
+            </div>
+          </div>
+          <p>
+            Knowing your rights protects you from exploitation at work, unfair treatment in public life, and unlawful practices when running a business. In the UK, your fundamental dignity is protected by the <strong>Human Rights Act 1998</strong>, the <strong>Equality Act 2010</strong>, and statutory employment and citizenship laws.
+          </p>
+        </article>
+
+        <div class="role-callout role-tia">
+          <span class="role-badge">Tia's Focus (17 &bull; Young Worker &amp; Citizen Rights)</span>
+          <p>
+            <strong>Know your pay, breaks, and protection from Day 1:</strong> At 17, you are legally entitled to at least the statutory <strong>16–17 National Minimum Wage</strong> (never unpaid "trial shifts" that produce real commercial work), a mandatory <strong>30-minute uninterrupted rest break</strong> whenever you work over <strong>4.5 hours</strong>, a maximum 8-hour day / 40-hour week, and full protection from discrimination and harassment from your very first minute on the job.
+          </p>
+        </div>
+
+        <div class="role-callout role-samantha">
+          <span class="role-badge">Samantha's Focus (Fair Employer &amp; Citizen Business Owner)</span>
+          <p>
+            <strong>Building an ethical, law-abiding business:</strong> Following the Equality Act 2010, paying proper wages/holiday pay on time, providing written terms of employment on or before Day 1, and respecting staff privacy under UK GDPR keeps your business dispute-free and builds a loyal team.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="info-card">
+            <h3>Human Rights Act 1998 (Key Articles in Everyday Life)</h3>
+            <ul>
+              <li><strong>Article 2 (Right to Life):</strong> Requires public bodies to protect life and investigate avoidable deaths.</li>
+              <li><strong>Article 3 &amp; 4 (Freedom from Abuse &amp; Forced Labour):</strong> Outlaws inhuman/degrading treatment, slavery, and forced labour.</li>
+              <li><strong>Article 6 (Right to a Fair Trial):</strong> Guarantees independent, impartial hearings and due process.</li>
+              <li><strong>Article 8 (Right to Private &amp; Family Life):</strong> Protects personal privacy, home, and correspondence (backed by <strong>UK GDPR</strong> against hidden workplace spying).</li>
+              <li><strong>Articles 9, 10 &amp; 11:</strong> Freedom of thought/religion, freedom of expression (within the law), and peaceful assembly / joining a trade union.</li>
+            </ul>
+          </div>
+
+          <div class="info-card">
+            <h3>Equality Act 2010 (9 Protected Characteristics)</h3>
+            <p>It is unlawful to discriminate against, harass, or victimise anyone at work or when providing goods/services because of:</p>
+            <ul>
+              <li><strong>1. Age</strong> &bull; <strong>2. Disability</strong> (includes duty to make reasonable adjustments)</li>
+              <li><strong>3. Gender Reassignment</strong> &bull; <strong>4. Marriage &amp; Civil Partnership</strong></li>
+              <li><strong>5. Pregnancy &amp; Maternity</strong> &bull; <strong>6. Race</strong> (colour, nationality, ethnic origin)</li>
+              <li><strong>7. Religion or Belief</strong> &bull; <strong>8. Sex</strong> &bull; <strong>9. Sexual Orientation</strong></li>
+            </ul>
+          </div>
+
+          <div class="info-card">
+            <h3>UK Worker Pay, Breaks &amp; Leave Rights</h3>
+            <div class="table-wrap">
+              <table class="ref-table">
+                <thead>
+                  <tr>
+                    <th>Right</th>
+                    <th>Under 18 (Young Worker)</th>
+                    <th>Age 18 &amp; Over (Adult)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Rest Break</strong></td>
+                    <td><strong>30 mins</strong> after 4.5 hours</td>
+                    <td><strong>20 mins</strong> after 6 hours</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Max Weekly Hours</strong></td>
+                    <td><strong>40 hours/week</strong> (8 hrs/day)</td>
+                    <td><strong>48 hours/week</strong> avg (unless opted out)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Daily Rest</strong></td>
+                    <td><strong>12 hours</strong> between shifts</td>
+                    <td><strong>11 hours</strong> between shifts</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Paid Holiday</strong></td>
+                    <td><strong>5.6 weeks</strong> (pro-rata)</td>
+                    <td><strong>5.6 weeks</strong> (28 days full-time)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Minimum Wage</strong></td>
+                    <td>16–17 Rate (check GOV.UK yearly)</td>
+                    <td>18–20 Rate / 21+ National Living Wage</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <h3>British Citizen &amp; Civic Rights</h3>
+            <ul>
+              <li><strong>Right of Abode:</strong> Live, work, study, and access NHS care in the UK without immigration restrictions, and hold a British passport.</li>
+              <li><strong>Democratic Participation:</strong> Register to vote (at 18 for UK General Elections; 16 in Scotland/Wales for devolved/local elections), stand for public office, and contact your local MP.</li>
+              <li><strong>Justice &amp; Consumer Rights:</strong> Presumption of innocence, legal representation if arrested, and strong refunds/repair rights under the <strong>Consumer Rights Act 2015</strong>.</li>
+              <li><strong>Whistleblowing Protection:</strong> Legal protection from dismissal if you report wrongdoing, safety risks, or fraud in the public interest.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Scenario 3 -->
+        <div class="scenario-box" id="scenario-m3">
+          <h3>Real-Life Decision Check: What Would You Do?</h3>
+          <p>
+            <strong>Scenario:</strong> A 17-year-old worker is scheduled for a 7-hour Saturday shift. Their manager says: <em>"Because you're part-time, you don't get a paid or unpaid break, and we're taking £25 off your first payslip to pay for your uniform apron."</em>
+          </p>
+          <div class="scenario-options">
+            <button type="button" class="btn scenario-btn" data-sc="m3" data-choice="a">
+              A) Accept it because part-time and under-18 workers don't qualify for breaks.
+            </button>
+            <button type="button" class="btn scenario-btn" data-sc="m3" data-choice="b">
+              B) Challenge both calmly: under-18s must get at least a 30-minute break after 4.5 hours, and uniform deductions cannot drop pay below Minimum Wage (and safety PPE must be free).
+            </button>
+            <button type="button" class="btn scenario-btn" data-sc="m3" data-choice="c">
+              C) Walk out permanently without telling anyone or contacting ACAS.
+            </button>
+          </div>
+          <div class="feedback-panel" id="fb-m3" hidden></div>
+        </div>
+
+        <!-- Checklist 3 -->
+        <div class="checklist-box">
+          <h3>60-Second Action Checklist: Human &amp; Citizen Rights</h3>
+          <label class="check-item">
+            <input type="checkbox" data-check="m3_c1" />
+            <span>I know the rest break difference: 30 mins after 4.5 hours (under 18) vs 20 mins after 6 hours (18+).</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-check="m3_c2" />
+            <span>I can name the 9 Protected Characteristics under the UK Equality Act 2010.</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-check="m3_c3" />
+            <span>I know that every worker has the right to a written statement of terms on Day 1 and an itemised payslip.</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-check="m3_c4" />
+            <span>I know where to get free, confidential UK legal and workplace advice (ACAS and Citizens Advice).</span>
+          </label>
+        </div>
+
+        <!-- Quiz 3 -->
+        <div class="quiz-box" id="quiz-m3">
+          <h3>Module 3 Knowledge Check (4 Questions)</h3>
+          <div id="quiz-questions-m3"></div>
+          <button type="button" class="btn btn-primary" data-grade="m3">Check Module 3 Answers</button>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           TAB 4: 5 FRESH CREATIVE ANGLES & FREE UK SUPPORT DIRECTORY
+           ==================================================================== -->
+      <section id="panel-m4" class="module-panel" role="tabpanel" aria-labelledby="tab-m4">
+        <article class="hero-card">
+          <span class="law-tag">5-Lens Learning Remix &amp; Official UK Support Contacts</span>
+          <h2>5 Fresh Ways to Think About Safety, Due Diligence &amp; Rights</h2>
+          <p>
+            Instead of treating UK laws like boring textbook rules, here are five practical angles Tia and Samantha can use in real life, interviews, and business planning:
+          </p>
+        </article>
+
+        <div class="lens-card">
+          <span class="lens-tag">1. &#128293; CONTRARIAN TAKE</span>
+          <h3>Paperwork isn't red tape—written due diligence is the shield that protects honest workers and small owners.</h3>
+          <p>
+            Many people assume checklists and risk assessments exist just to slow down small businesses. In reality, when an inspector, insurer, or difficult customer questions your stall or shift, dated temperature logs, signed training sheets, and allergen matrices are the exact proof that saves your livelihood.
+          </p>
+        </div>
+
+        <div class="lens-card">
+          <span class="lens-tag">2. &#128214; REAL-WORLD STORY HOOK</span>
+          <h3>Two sides of the same counter: Tia's first shift vs. Samantha's first food inspection.</h3>
+          <p>
+            Whether you are 17 stepping behind a counter for the first time (Tia) or launching your own street food venture (Samantha), the exact same UK laws connect you: clear training, honest labels, fair breaks, and written safety checks protect both the person serving and the person owning the business.
+          </p>
+        </div>
+
+        <div class="lens-card">
+          <span class="lens-tag">3. &#128202; DATA &amp; STATUTORY NUMBERS THAT MATTER</span>
+          <h3>The non-negotiable UK numbers worth memorising by heart.</h3>
+          <p>
+            <strong>5&deg;C</strong> max fridge temperature &bull; <strong>75&deg;C</strong> safe cooking core temperature &bull; <strong>14</strong> major UK allergens &bull; <strong>30 mins</strong> rest break every <strong>4.5 hrs</strong> for under-18s &bull; <strong>20 mins</strong> every <strong>6 hrs</strong> for adults &bull; <strong>5.6 weeks</strong> paid statutory annual leave &bull; <strong>9</strong> Equality Act protected characteristics.
+          </p>
+        </div>
+
+        <div class="lens-card">
+          <span class="lens-tag">4. &#9989; PRACTICAL PLAYBOOK</span>
+          <h3>The 3-Minute "Before You Start" Routine (Every Shift &amp; Every Stall Setup).</h3>
+          <p>
+            <strong>Minute 1 (Safety):</strong> Check exits, wires, wet floors, and PPE. <strong>Minute 2 (Due Diligence):</strong> Check and log fridge/hot-hold temps and verify today's allergen board. <strong>Minute 3 (Rights &amp; Rota):</strong> Confirm break times are scheduled and everyone knows who is in charge.
+          </p>
+        </div>
+
+        <div class="lens-card">
+          <span class="lens-tag">5. &#127919; WHAT MOST PEOPLE MISS</span>
+          <h3>Health &amp; Safety law and Human Rights law are directly linked.</h3>
+          <p>
+            People often treat workplace safety and human rights as separate worlds. Yet <strong>Section 44 of the Employment Rights Act 1996</strong> (right to walk away from serious danger), <strong>Article 4 of the Human Rights Act</strong> (freedom from forced labour), and <strong>Whistleblowing protection</strong> work together so no worker in Britain can ever be legally forced to risk their life for a paycheque.
+          </p>
+        </div>
+
+        <div class="info-card">
+          <h3>Free, Official UK Support &amp; Guidance Directory</h3>
+          <div class="table-wrap">
+            <table class="ref-table">
+              <thead>
+                <tr>
+                  <th>Organisation</th>
+                  <th>What They Help With (100% Free)</th>
+                  <th>Official Website / Contact</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>ACAS</strong></td>
+                  <td>Workplace rights, pay, breaks, unfair treatment, contracts &amp; employer templates</td>
+                  <td>acas.org.uk &bull; Helpline: 0300 123 1100</td>
+                </tr>
+                <tr>
+                  <td><strong>Citizens Advice</strong></td>
+                  <td>Consumer rights, housing, benefits, employment &amp; British citizen rights</td>
+                  <td>citizensadvice.org.uk</td>
+                </tr>
+                <tr>
+                  <td><strong>HSE (Health &amp; Safety Executive)</strong></td>
+                  <td>Workplace risk assessments, young worker rules, COSHH &amp; reporting unsafe work</td>
+                  <td>hse.gov.uk</td>
+                </tr>
+                <tr>
+                  <td><strong>Food Standards Agency (FSA)</strong></td>
+                  <td><em>Safer Food, Better Business</em> packs, allergen guides &amp; street food registration</td>
+                  <td>food.gov.uk</td>
+                </tr>
+                <tr>
+                  <td><strong>EASS (Equality Advisory Service)</strong></td>
+                  <td>Discrimination &amp; Human Rights Act advice across all 9 protected characteristics</td>
+                  <td>equalityadvisoryservice.com &bull; 0808 800 0082</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <span>Arm-McL Academy &bull; Offline-First Learning Module (UK Law Reference)</span>
+      <span>Educational guidance only—always check GOV.UK / ACAS / FSA for latest statutory rates.</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ========================================================================
+         SAFE STORAGE WRAPPER (Never crashes in restricted iframes/private mode)
+         ======================================================================== */
+      const STORAGE_KEY = "arm_mcl_work_rights_v1";
+      const memoryFallback = {};
+
+      function loadState() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (raw) return JSON.parse(raw);
+        } catch (_err) {
+          /* Ignore storage restriction */
+        }
+        return memoryFallback[STORAGE_KEY] || {
+          prefs: { role: "all", theme: "graffiti", irlen: "none", scale: "1", dyslexia: false },
+          checks: {},
+          scenarios: {},
+          quizScores: { m1: 0, m2: 0, m3: 0 },
+          quizAnswers: {}
+        };
+      }
+
+      function saveState(state) {
+        memoryFallback[STORAGE_KEY] = state;
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (_err) {
+          /* Ignore storage restriction */
+        }
+      }
+
+      const appState = loadState();
+
+      /* ========================================================================
+         NON-BLOCKING ARIA TOAST NOTIFICATION (Zero window.alert)
+         ======================================================================== */
+      const toastEl = document.getElementById("status-toast");
+      const toastText = document.getElementById("status-text");
+      const dismissToastBtn = document.getElementById("dismiss-toast-btn");
+      let toastTimer = null;
+
+      function showToast(message) {
+        toastText.textContent = message;
+        toastEl.hidden = false;
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.hidden = true;
+        }, 6000);
+      }
+
+      dismissToastBtn.addEventListener("click", () => {
+        toastEl.hidden = true;
+      });
+
+      /* ========================================================================
+         PREFERENCES & ACCESSIBILITY BINDING
+         ======================================================================== */
+      const roleSelect = document.getElementById("role-select");
+      const themeSelect = document.getElementById("theme-select");
+      const irlenSelect = document.getElementById("irlen-select");
+      const scaleSelect = document.getElementById("scale-select");
+      const dyslexiaBtn = document.getElementById("dyslexia-btn");
+
+      function applyPreferences() {
+        const p = appState.prefs;
+        document.documentElement.setAttribute("data-role", p.role);
+        document.documentElement.setAttribute("data-theme", p.theme);
+        document.documentElement.setAttribute("data-irlen", p.irlen);
+        document.documentElement.setAttribute("data-dyslexia", String(p.dyslexia));
+        document.documentElement.style.setProperty("--font-scale", p.scale);
+
+        roleSelect.value = p.role;
+        themeSelect.value = p.theme;
+        irlenSelect.value = p.irlen;
+        scaleSelect.value = p.scale;
+        dyslexiaBtn.setAttribute("aria-pressed", String(p.dyslexia));
+        dyslexiaBtn.textContent = p.dyslexia ? "Dyslexia Spacing: On" : "Dyslexia Spacing: Off";
+      }
+
+      roleSelect.addEventListener("change", () => {
+        appState.prefs.role = roleSelect.value;
+        saveState(appState);
+        applyPreferences();
+        showToast("Updated learner view lens.");
+      });
+
+      themeSelect.addEventListener("change", () => {
+        appState.prefs.theme = themeSelect.value;
+        saveState(appState);
+        applyPreferences();
+      });
+
+      irlenSelect.addEventListener("change", () => {
+        appState.prefs.irlen = irlenSelect.value;
+        saveState(appState);
+        applyPreferences();
+      });
+
+      scaleSelect.addEventListener("change", () => {
+        appState.prefs.scale = scaleSelect.value;
+        saveState(appState);
+        applyPreferences();
+      });
+
+      dyslexiaBtn.addEventListener("click", () => {
+        appState.prefs.dyslexia = !appState.prefs.dyslexia;
+        saveState(appState);
+        applyPreferences();
+      });
+
+      /* ========================================================================
+         TAB NAVIGATION (ARIA-Compliant)
+         ======================================================================== */
+      const tabButtons = Array.from(document.querySelectorAll(".tab-btn"));
+      const tabPanels = Array.from(document.querySelectorAll(".module-panel"));
+
+      tabButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          stopSpeech();
+          const targetId = btn.getAttribute("data-target");
+          tabButtons.forEach((b) => b.setAttribute("aria-selected", String(b === btn)));
+          tabPanels.forEach((panel) => {
+            panel.classList.toggle("active", panel.id === targetId);
+          });
+        });
+      });
+
+      /* ========================================================================
+         VOICE GATE (UK Speech Synthesis - Safely Gated)
+         ======================================================================== */
+      const ttsBtn = document.getElementById("tts-btn");
+      const ttsLabel = document.getElementById("tts-label");
+      let isSpeaking = false;
+
+      function stopSpeech() {
+        if ("speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+        }
+        isSpeaking = false;
+        ttsLabel.textContent = "Read Aloud";
+        ttsBtn.setAttribute("aria-pressed", "false");
+      }
+
+      function initVoiceGate() {
+        if (!("speechSynthesis" in window)) return;
+        const checkVoices = () => {
+          const voices = window.speechSynthesis.getVoices();
+          if (voices && voices.length > 0) {
+            ttsBtn.hidden = false;
+          }
+        };
+        checkVoices();
+        window.speechSynthesis.addEventListener("voiceschanged", checkVoices);
+      }
+
+      ttsBtn.addEventListener("click", () => {
+        if (!("speechSynthesis" in window)) return;
+        if (isSpeaking) {
+          stopSpeech();
+          return;
+        }
+        const activePanel = document.querySelector(".module-panel.active");
+        if (!activePanel) return;
+        const textToRead = activePanel.innerText.slice(0, 3500);
+        const utterance = new SpeechSynthesisUtterance(textToRead);
+        const voices = window.speechSynthesis.getVoices();
+        const ukVoice = voices.find((v) => v.lang && v.lang.toLowerCase().includes("en-gb"));
+        if (ukVoice) utterance.voice = ukVoice;
+        utterance.lang = "en-GB";
+        utterance.rate = 0.96;
+        utterance.onend = () => stopSpeech();
+        utterance.onerror = () => stopSpeech();
+
+        isSpeaking = true;
+        ttsLabel.textContent = "Stop Reading";
+        ttsBtn.setAttribute("aria-pressed", "true");
+        window.speechSynthesis.speak(utterance);
+      });
+
+      /* ========================================================================
+         INTERACTIVE SCENARIOS
+         ======================================================================== */
+      const SCENARIO_FEEDBACK = {
+        m1: {
+          a: { ok: false, text: "Not safe: Under UK Health & Safety law (and Young Person's Risk Assessment rules for 17-year-olds), you must never use hazardous machinery without proper training or handle unlabelled chemicals." },
+          b: { ok: true, text: "Spot on! Under HASAWA 1974 and COSHH rules, you have the right to proper training before using dangerous equipment and to know what chemical you are handling." },
+          c: { ok: false, text: "Never sniff an unlabelled chemical—fumes from bleach or industrial cleaners can burn your airways immediately." }
+        },
+        m2: {
+          a: { ok: false, text: "Dangerous! Suppliers change ingredients without warning. Guessing puts a customer at risk of severe anaphylaxis and breaks Food Safety Act due diligence." },
+          b: { ok: true, text: "Brilliant due diligence! Checking the physical label on every new delivery and updating your allergen matrix immediately is best-practice UK food safety." },
+          c: { ok: false, text: "Cross-contact via shared tongs or surfaces can still trigger a life-threatening allergic reaction." }
+        },
+        m3: {
+          a: { ok: false, text: "Incorrect: Under the Working Time Regulations 1998, workers under 18 actually get stronger break rights than adults—30 minutes after 4.5 hours." },
+          b: { ok: true, text: "Exactly right! Under-18s are legally entitled to a 30-minute uninterrupted break after 4.5 hours, safety PPE must be free, and uniform deductions cannot take pay below Minimum Wage." },
+          c: { ok: false, text: "Walking out without raising the issue first can complicate pay owed. Raise it calmly in writing and contact ACAS (0300 123 1100) for free support." }
+        }
+      };
+
+      function renderSavedScenarios() {
+        Object.keys(appState.scenarios).forEach((scId) => {
+          const choice = appState.scenarios[scId];
+          const fb = SCENARIO_FEEDBACK[scId] && SCENARIO_FEEDBACK[scId][choice];
+          const panel = document.getElementById("fb-" + scId);
+          if (fb && panel) {
+            panel.textContent = fb.text;
+            panel.classList.toggle("warn", !fb.ok);
+            panel.hidden = false;
+          }
+        });
+      }
+
+      document.querySelectorAll(".scenario-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const scId = btn.getAttribute("data-sc");
+          const choice = btn.getAttribute("data-choice");
+          appState.scenarios[scId] = choice;
+          saveState(appState);
+          renderSavedScenarios();
+          updateProgress();
+        });
+      });
+
+      /* ========================================================================
+         CHECKLISTS
+         ======================================================================== */
+      const checkInputs = Array.from(document.querySelectorAll('input[type="checkbox"][data-check]'));
+
+      checkInputs.forEach((cb) => {
+        const key = cb.getAttribute("data-check");
+        cb.checked = Boolean(appState.checks[key]);
+        cb.addEventListener("change", () => {
+          appState.checks[key] = cb.checked;
+          saveState(appState);
+          updateProgress();
+        });
+      });
+
+      /* ========================================================================
+         QUIZZES (4 Questions per Module = 12 Total)
+         ======================================================================== */
+      const QUIZZES = {
+        m1: [
+          {
+            id: "m1_q1",
+            q: "1. Who is legally responsible for paying for required safety PPE (like protective gloves or safety footwear) at work?",
+            opts: ["The worker out of their first wages", "The employer, free of charge", "Split 50/50 between worker and boss"],
+            ans: 1,
+            exp: "Under UK PPE Regulations, employers must provide necessary safety PPE completely free of charge."
+          },
+          {
+            id: "m1_q2",
+            q: "2. What extra safety step must an employer take before a 17-year-old starts work?",
+            opts: ["Complete a Young Person's Risk Assessment", "Ask the 17-year-old to sign away safety rights", "No extra steps are needed after age 16"],
+            ans: 0,
+            exp: "Employers must assess risks specifically for under-18s due to their lack of workplace experience."
+          },
+          {
+            id: "m1_q3",
+            q: "3. Under Section 44 of the Employment Rights Act 1996, what happens if you step away from serious, imminent danger at work?",
+            opts: ["You automatically lose your pay", "You are legally protected from being punished or dismissed", "You can be fined by the employer"],
+            ans: 1,
+            exp: "Section 44 protects workers who leave or refuse to return to a workplace where they reasonably believe there is serious and imminent danger."
+          },
+          {
+            id: "m1_q4",
+            q: "4. Why must you never mix bleach with acidic or ammonia-based cleaners?",
+            opts: ["It leaves streaks on stainless steel", "It releases toxic gas that can severely injure or kill", "It makes the mop head dissolve"],
+            ans: 1,
+            exp: "COSHH rules warn that mixing bleach with acids or ammonia creates dangerous chlorine or chloramine gas."
+          }
+        ],
+        m2: [
+          {
+            id: "m2_q1",
+            q: "1. What is the maximum safe temperature for a commercial food fridge in the UK?",
+            opts: ["12°C", "8°C", "5°C or below"],
+            ans: 2,
+            exp: "UK food safety guidance sets 5°C or below (ideally 1°C–4°C) to slow bacterial growth."
+          },
+          {
+            id: "m2_q2",
+            q: "2. How many major allergens must be declared under UK food law?",
+            opts: ["7 allergens", "14 allergens", "25 allergens"],
+            ans: 1,
+            exp: "UK law requires clear information for 14 specified major allergens."
+          },
+          {
+            id: "m2_q3",
+            q: "3. What does Natasha's Law require for food prepacked on-site for direct sale (PPDS)?",
+            opts: ["Only the price and use-by date", "Full ingredients list with the 14 allergens emphasised on the label", "A verbal warning only if asked"],
+            ans: 1,
+            exp: "Natasha's Law requires PPDS foods to carry a full ingredients list with allergens highlighted (e.g. bold)."
+          },
+          {
+            id: "m2_q4",
+            q: "4. Why is 'ticking ahead' on temperature or cleaning sheets dangerous for due diligence?",
+            opts: ["It wastes pen ink", "Falsified records destroy your legal defence and hide real hazards", "It is only allowed on weekends"],
+            ans: 1,
+            exp: "Due diligence relies on honest, accurate records proving real checks took place."
+          }
+        ],
+        m3: [
+          {
+            id: "m3_q1",
+            q: "1. How long is the mandatory uninterrupted rest break for a 17-year-old working more than 4.5 hours?",
+            opts: ["10 minutes", "20 minutes", "30 minutes"],
+            ans: 2,
+            exp: "Workers under 18 are entitled to at least a 30-minute break if their shift exceeds 4.5 hours."
+          },
+          {
+            id: "m3_q2",
+            q: "2. How many Protected Characteristics are covered by the UK Equality Act 2010?",
+            opts: ["4", "9", "15"],
+            ans: 1,
+            exp: "The Equality Act 2010 protects 9 characteristics: age, disability, gender reassignment, marriage/civil partnership, pregnancy/maternity, race, religion/belief, sex, and sexual orientation."
+          },
+          {
+            id: "m3_q3",
+            q: "3. When must a worker receive a written statement of employment particulars in the UK?",
+            opts: ["After 6 months", "On or before Day 1 of starting work", "Only if they ask for one"],
+            ans: 1,
+            exp: "Since April 2020, UK workers are entitled to their principal written statement on or before Day 1."
+          },
+          {
+            id: "m3_q4",
+            q: "4. Which UK body gives free, impartial advice on workplace rights, contracts, and disputes?",
+            opts: ["ACAS", "DVLA", "Ofgem"],
+            ans: 0,
+            exp: "ACAS (Advisory, Conciliation and Arbitration Service) provides free advice to both workers and employers."
+          }
+        ]
+      };
+
+      function buildQuizzes() {
+        Object.keys(QUIZZES).forEach((modKey) => {
+          const container = document.getElementById("quiz-questions-" + modKey);
+          if (!container) return;
+          container.innerHTML = "";
+
+          QUIZZES[modKey].forEach((item) => {
+            const fs = document.createElement("fieldset");
+            fs.className = "quiz-q";
+
+            const legend = document.createElement("legend");
+            legend.textContent = item.q;
+            fs.appendChild(legend);
+
+            item.opts.forEach((optText, idx) => {
+              const label = document.createElement("label");
+              label.className = "quiz-option";
+
+              const radio = document.createElement("input");
+              radio.type = "radio";
+              radio.name = item.id;
+              radio.value = String(idx);
+              if (appState.quizAnswers[item.id] === idx) {
+                radio.checked = true;
+              }
+              radio.addEventListener("change", () => {
+                appState.quizAnswers[item.id] = idx;
+                saveState(appState);
+              });
+
+              const span = document.createElement("span");
+              span.textContent = optText;
+
+              label.appendChild(radio);
+              label.appendChild(span);
+              fs.appendChild(label);
+            });
+
+            const expDiv = document.createElement("div");
+            expDiv.className = "quiz-explanation";
+            expDiv.id = "exp-" + item.id;
+            expDiv.hidden = true;
+            fs.appendChild(expDiv);
+
+            container.appendChild(fs);
+          });
+        });
+      }
+
+      function gradeModule(modKey, silent) {
+        const questions = QUIZZES[modKey];
+        let score = 0;
+        let answeredCount = 0;
+
+        questions.forEach((item) => {
+          const chosen = appState.quizAnswers[item.id];
+          const expDiv = document.getElementById("exp-" + item.id);
+          if (typeof chosen === "number") {
+            answeredCount++;
+            const isCorrect = chosen === item.ans;
+            if (isCorrect) score++;
+            if (expDiv) {
+              expDiv.hidden = false;
+              expDiv.textContent = (isCorrect ? "Correct! " : "Review: ") + item.exp;
+            }
+          }
+        });
+
+        appState.quizScores[modKey] = score;
+        saveState(appState);
+        updateProgress();
+
+        if (!silent) {
+          if (answeredCount < questions.length) {
+            showToast("Answered " + answeredCount + " of " + questions.length + " questions. Score so far: " + score + "/" + questions.length + ".");
+          } else {
+            showToast("Module graded! You scored " + score + " out of " + questions.length + ".");
+          }
+        }
+      }
+
+      document.querySelectorAll("[data-grade]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          gradeModule(btn.getAttribute("data-grade"), false);
+        });
+      });
+
+      /* ========================================================================
+         PROGRESS TRACKING & ACADEMY EXPORT
+         ======================================================================== */
+      function updateProgress() {
+        const totalChecks = checkInputs.length;
+        const doneChecks = checkInputs.filter((c) => c.checked).length;
+        document.getElementById("stat-checks").textContent = doneChecks + " / " + totalChecks;
+        document.getElementById("bar-checks").style.width = Math.round((doneChecks / totalChecks) * 100) + "%";
+
+        const s1 = appState.quizScores.m1 || 0;
+        const s2 = appState.quizScores.m2 || 0;
+        const s3 = appState.quizScores.m3 || 0;
+        const totalQuiz = s1 + s2 + s3;
+        document.getElementById("stat-quiz").textContent = totalQuiz + " / 12";
+        document.getElementById("bar-quiz").style.width = Math.round((totalQuiz / 12) * 100) + "%";
+
+        document.getElementById("pill-m1").textContent = s1 + "/4 Quiz";
+        document.getElementById("pill-m2").textContent = s2 + "/4 Quiz";
+        document.getElementById("pill-m3").textContent = s3 + "/4 Quiz";
+
+        const solvedScenarios = Object.keys(appState.scenarios).filter(
+          (k) => SCENARIO_FEEDBACK[k] && SCENARIO_FEEDBACK[k][appState.scenarios[k]] && SCENARIO_FEEDBACK[k][appState.scenarios[k]].ok
+        ).length;
+        document.getElementById("stat-scenarios").textContent = solvedScenarios + " / 3";
+        document.getElementById("bar-scenarios").style.width = Math.round((solvedScenarios / 3) * 100) + "%";
+      }
+
+      function buildSummaryText() {
+        const learner = roleSelect.options[roleSelect.selectedIndex].text;
+        const doneChecks = checkInputs.filter((c) => c.checked).length;
+        const s1 = appState.quizScores.m1 || 0;
+        const s2 = appState.quizScores.m2 || 0;
+        const s3 = appState.quizScores.m3 || 0;
+        return [
+          "Arm-McL Academy — Course Progress Summary",
+          "Course: UK Workplace Health & Safety, Due Diligence & Citizen Rights",
+          "Active View: " + learner,
+          "Module 1 (Health & Safety) Quiz: " + s1 + "/4",
+          "Module 2 (Due Diligence) Quiz: " + s2 + "/4",
+          "Module 3 (Human & Citizen Rights) Quiz: " + s3 + "/4",
+          "Action Checklists Completed: " + doneChecks + "/" + checkInputs.length,
+          "Date: " + new Date().toLocaleDateString("en-GB")
+        ].join("\n");
+      }
+
+      document.getElementById("copy-academy-btn").addEventListener("click", async () => {
+        const text = buildSummaryText();
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.position = "fixed";
+            ta.style.left = "-9999px";
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+          }
+          showToast("Copied progress summary! Paste it into Arm-McL Academy to log your completion.");
+        } catch (_err) {
+          showToast("Ready to log: " + text.replace(/\n/g, " | "));
+        }
+      });
+
+      document.getElementById("export-json-btn").addEventListener("click", () => {
+        const payload = {
+          course: "Arm-McL Academy: UK Workplace Safety, Due Diligence & Citizen Rights",
+          exported_at: new Date().toISOString(),
+          state: appState
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "arm-mcl-safety-rights-progress.json";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast("Downloaded JSON progress backup.");
+      });
+
+      /* ========================================================================
+         INITIALISE APP
+         ======================================================================== */
+      applyPreferences();
+      initVoiceGate();
+      buildQuizzes();
+      renderSavedScenarios();
+      ["m1", "m2", "m3"].forEach((k) => gradeModule(k, true));
+      updateProgress();
+    })();
+  </script>
+</body>
+</html>
